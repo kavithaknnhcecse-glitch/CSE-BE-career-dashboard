@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CSE Career Explorer 2026 – explore CSE domains, job roles, skills, companies, fresher packages and free learning resources.">
+<title>CSE Career Explorer 2026</title>
+<style>
+:root{
+ --navy:#102a43;--blue:#2563eb;--blue2:#dbeafe;--green:#0f766e;
+ --bg:#f6f8fc;--card:#fff;--text:#172033;--muted:#667085;
+ --border:#e4e9f0;--gold:#b7791f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(135deg,#102a43 0%,#165dba 65%,#2f80ed 100%);color:white;padding:44px 6% 50px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-110px;top:-150px;background:#ffffff12}
+.hero-inner{max-width:1250px;margin:auto;position:relative;z-index:1}
+.badge{display:inline-block;background:#ffffff1c;border:1px solid #ffffff35;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:.4px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:17px 0 10px}
+.hero p{max-width:800px;font-size:17px;line-height:1.6;color:#e7f0ff;margin:0}
+.wrap{width:90%;max-width:1250px;margin:-28px auto 35px;position:relative;z-index:2}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 10px 30px #102a4314}
+.controls{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center}
+select,input,button{font:inherit}
+select,input{width:100%;padding:13px 14px;border:1px solid #d7dee8;border-radius:11px;background:#fff;color:var(--text)}
+button{border:0;border-radius:11px;padding:13px 17px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.95)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:17px;box-shadow:0 5px 20px #102a4310}
+.stat .num{font-size:24px;font-weight:800;color:var(--blue)}
+.stat .label{font-size:12px;color:var(--muted);margin-top:4px}
+.section-title{font-size:22px;margin:28px 0 13px}
+.domain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:21px;box-shadow:0 5px 20px #102a4310}
+.card h2{font-size:20px;margin:0 0 15px;color:var(--navy)}
+.card h3{font-size:14px;margin:18px 0 8px}
+.card.selected{border:2px solid var(--blue);box-shadow:0 8px 28px #2563eb22}
+.role,.skill,.company{display:inline-block;padding:6px 9px;margin:3px 3px 3px 0;border-radius:8px;font-size:12px}
+.role{background:#eef5ff;color:#1758a5}
+.skill{background:#f0fdf4;color:#166534}
+.company{background:#f8fafc;border:1px solid var(--border);color:#344054}
+.package{font-size:27px;font-weight:850;color:var(--green);margin-top:3px}
+.global{color:#475467;line-height:1.6}
+.course{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:7px 0;background:#fafcff}
+.course a{color:var(--blue);font-weight:700;text-decoration:none}
+.course a:hover{text-decoration:underline}
+.note{color:var(--muted);line-height:1.6;font-size:13px}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:white;border:1px solid var(--border);border-radius:14px;padding:17px}
+.step strong{display:block;color:var(--blue);margin-bottom:5px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:white;border-radius:15px;overflow:hidden}
+th,td{padding:11px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-size:13px}
+th{background:#f8fafc;color:#344054;position:sticky;top:0}
+.footer{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.stats{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.controls,.stats,.roadmap{grid-template-columns:1fr}.wrap{width:94%}.hero{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <span class="badge">BE COMPUTER SCIENCE & ENGINEERING • 2026</span>
+  <h1>CSE Career Explorer 2026</h1>
+  <p>Explore CSE domains, discover career roles, understand the skills employers look for, see recruiting companies and indicative fresher packages, and start learning with free resources.</p>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="panel">
+  <div class="controls">
+   <select id="domain"><option value="ALL">🔎 Explore all CSE domains</option></select>
+   <input id="search" placeholder="Search a role, skill, company or domain…">
+   <button id="clear">Reset filters</button>
+  </div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><div class="num" id="domainCount">10</div><div class="label">CSE career domains</div></div>
+  <div class="stat"><div class="num" id="roleCount">0</div><div class="label">Job roles represented</div></div>
+  <div class="stat"><div class="num">₹3.5–15 LPA</div><div class="label">Indicative India fresher range</div></div>
+  <div class="stat"><div class="num">$65K–140K</div><div class="label">Indicative US benchmark</div></div>
+ </section>
+
+ <h2 class="section-title">How to use this explorer</h2>
+ <section class="roadmap">
+  <div class="step"><strong>01 • Choose</strong>Pick a CSE domain that interests you.</div>
+  <div class="step"><strong>02 • Explore</strong>Check the roles, skills and companies.</div>
+  <div class="step"><strong>03 • Learn</strong>Start with the free courses and build projects.</div>
+  <div class="step"><strong>04 • Prepare</strong>Build DSA, projects, internships and interview skills.</div>
+ </section>
+
+ <h2 class="section-title">Career Domains</h2>
+ <div id="content" class="domain-grid"></div>
+
+ <h2 class="section-title">Quick Comparison</h2>
+ <section class="card table-wrap">
+  <table><thead><tr><th>Domain</th><th>Key Job Roles</th><th>India Fresher Package</th><th>US Benchmark</th></tr></thead>
+  <tbody id="tableBody"></tbody></table>
+ </section>
+
+ <div class="footer">
+  <b>Salary note:</b> Package figures are indicative guidance ranges, not guaranteed offers. Actual compensation varies by company, role, location, skills, internships, campus hiring and market conditions. US figures are shown only as an international benchmark and are not directly comparable with Indian CTC.
+  <br><br><b>Course note:</b> Free learning resources are provided as starting points; course availability and terms may change.
+ </div>
+</main>
+
+<script>
+const data=[{"Domain": "1. Web Development / Full Stack", "Typical Fresher Roles": "Frontend Developer; Backend Developer; Full Stack Developer; Software Engineer", "Key Skills": "HTML/CSS, JavaScript/TypeScript, React, Node.js, REST APIs, SQL, Git", "Companies in India": "TCS; Infosys; Accenture; Cognizant; Wipro; Capgemini; Zoho; Freshworks; Oracle; IBM", "Indicative India Fresher Package": "₹3.5–8 LPA", "Global Companies / Markets": "Microsoft (US); Amazon (US); Google (US); Meta (US); Atlassian (Australia/US); Shopify (Canada)", "Indicative US Fresher Package": "$70k–100k/year", "Recruitment Note": "One of the broadest entry-level software domains; strong DSA + projects significantly improve prospects.", "Free Courses": [["freeCodeCamp – Responsive Web Design", "https://www.freecodecamp.org/learn/2022/responsive-web-design/"], ["freeCodeCamp – JavaScript Algorithms and Data Structures", "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/"]]}, {"Domain": "2. AI / Machine Learning / NLP", "Typical Fresher Roles": "Frontend Developer; Backend Developer; Full Stack Developer; Software Engineer; Web Developer; UI Developer; API Developer", "Key Skills": "Python, NumPy/Pandas, Statistics, ML, Deep Learning, NLP, PyTorch/TensorFlow, SQL", "Companies in India": "TCS; Infosys; Accenture; Deloitte; Fractal; Tiger Analytics; Bosch; NVIDIA; IBM; Microsoft", "Indicative India Fresher Package": "₹6–14 LPA", "Global Companies / Markets": "Google (US); Microsoft (US); Amazon (US); NVIDIA (US); IBM (US); Meta (US); Bosch (Germany)", "Indicative US Fresher Package": "$85k–125k/year", "Recruitment Note": "Specialised fresher hiring is smaller than general software hiring; portfolios, internships and strong fundamentals matter.", "Free Courses": [["Google Machine Learning Crash Course", "https://developers.google.com/machine-learning/crash-course"], ["Kaggle Learn – Intro to Machine Learning", "https://www.kaggle.com/learn/intro-to-machine-learning"]]}, {"Domain": "3. Generative AI / LLM / AI Agents", "Typical Fresher Roles": "AI Engineer; ML Engineer; Junior ML Engineer; NLP Engineer; Computer Vision Engineer; Applied AI Engineer; AI Research Engineer", "Key Skills": "LLMs, Prompt Engineering, RAG, Embeddings, Vector DBs, APIs, Agents, Python, Evaluation, Responsible AI", "Companies in India": "Microsoft; Google; Amazon; IBM; Accenture; Deloitte; TCS; Infosys; NVIDIA; Adobe", "Indicative India Fresher Package": "₹7–15 LPA*", "Global Companies / Markets": "OpenAI (US); Anthropic (US); Google (US); Microsoft (US); Amazon (US); NVIDIA (US); Adobe (US)", "Indicative US Fresher Package": "$90k–140k/year*", "Recruitment Note": "*Pure GenAI/LLM fresher roles are comparatively limited. Many graduates enter through software, AI/ML or data roles and then specialise.", "Free Courses": [["Hugging Face Course", "https://huggingface.co/learn/nlp-course"], ["Microsoft – Generative AI for Beginners", "https://github.com/microsoft/generative-ai-for-beginners"]]}, {"Domain": "4. Data Science / Data Analytics", "Typical Fresher Roles": "Data Analyst; Junior Data Scientist; BI Analyst; Analytics Engineer; Data Engineer; Business Intelligence Developer; Reporting Analyst", "Key Skills": "Python, SQL, Statistics, Pandas, Visualization, Power BI/Tableau, ML basics, Data Warehousing", "Companies in India": "Accenture; Deloitte; EY; KPMG; TCS; Infosys; Mu Sigma; Tiger Analytics; Fractal; IBM", "Indicative India Fresher Package": "₹5–10 LPA", "Global Companies / Markets": "Amazon (US); Microsoft (US); Google (US); IBM (US); Uber (US); JPMorgan Chase (US); Deloitte (global)", "Indicative US Fresher Package": "$75k–110k/year", "Recruitment Note": "Data Analyst/BI roles are generally more accessible to freshers than pure Data Scientist roles.", "Free Courses": [["Kaggle Learn – Python", "https://www.kaggle.com/learn/python"], ["Kaggle Learn – Pandas", "https://www.kaggle.com/learn/pandas"]]}, {"Domain": "5. Cloud Computing", "Typical Fresher Roles": "Cloud Engineer; Cloud Support Engineer; Cloud Developer; Cloud Administrator; Associate Solutions Engineer; Cloud Operations Engineer", "Key Skills": "AWS/Azure/GCP, Linux, Networking, IAM, Storage, Compute, Databases, Containers, Terraform basics", "Companies in India": "AWS; Microsoft; Google Cloud; IBM; Oracle; Accenture; TCS; Infosys; Wipro; Capgemini", "Indicative India Fresher Package": "₹5–10 LPA", "Global Companies / Markets": "Amazon Web Services (US); Microsoft (US); Google Cloud (US); IBM (US); Oracle (US); Accenture (global)", "Indicative US Fresher Package": "$80k–115k/year", "Recruitment Note": "Cloud skills are valuable across software, data, cybersecurity and DevOps; certifications plus hands-on labs help.", "Free Courses": [["AWS Skill Builder – Cloud Essentials", "https://skillbuilder.aws/"], ["Microsoft Learn – Azure Fundamentals", "https://learn.microsoft.com/training/azure/"]]}, {"Domain": "6. Cybersecurity", "Typical Fresher Roles": "SOC Analyst; Security Analyst; Junior Security Engineer; GRC Analyst; Vulnerability Analyst; Security Operations Engineer; IAM Analyst", "Key Skills": "Networking, Linux, SIEM, Web Security, Cryptography, IAM, Vulnerability Assessment, Incident Response", "Companies in India": "TCS; Wipro; Infosys; Accenture; Deloitte; IBM; Cisco; Palo Alto Networks; Fortinet; HCLTech", "Indicative India Fresher Package": "₹4.5–9 LPA", "Global Companies / Markets": "Cisco (US); Palo Alto Networks (US); CrowdStrike (US); Fortinet (US); IBM (US); Microsoft (US); Deloitte (global)", "Indicative US Fresher Package": "$70k–105k/year", "Recruitment Note": "Entry-level SOC/security roles are common; certifications, labs and practical security projects strengthen profiles.", "Free Courses": [["Cisco Networking Academy – Cybersecurity", "https://www.netacad.com/courses/cybersecurity"], ["TryHackMe – Cyber Security Training", "https://tryhackme.com/"]]}, {"Domain": "7. Networking", "Typical Fresher Roles": "Network Engineer; Network Support Engineer; NOC Engineer; Network Administrator; Network Automation Engineer; Infrastructure Engineer", "Key Skills": "TCP/IP, Routing & Switching, DNS, HTTP/HTTPS, Linux, Cisco concepts, Network Automation, Python", "Companies in India": "Cisco; Nokia; Ericsson; Juniper Networks; HPE; Ciena; TCS; Infosys; Wipro; Tech Mahindra", "Indicative India Fresher Package": "₹4–8 LPA", "Global Companies / Markets": "Cisco (US); Juniper Networks (US); Nokia (Finland); Ericsson (Sweden); HPE (US); Ciena (US); Meta (US)", "Indicative US Fresher Package": "$65k–100k/year", "Recruitment Note": "Networking becomes more valuable when combined with cloud, Linux, Python and network automation.", "Free Courses": [["Cisco Networking Academy", "https://www.netacad.com/"], ["Cloudflare Learning Center", "https://www.cloudflare.com/learning/"]]}, {"Domain": "8. DevOps", "Typical Fresher Roles": "DevOps Engineer; Cloud/DevOps Engineer; Build & Release Engineer; Junior Site Reliability Engineer; Platform Engineer; Automation Engineer", "Key Skills": "Linux, Git/GitHub, Docker, CI/CD, AWS/Azure/GCP, Kubernetes, Terraform, Monitoring", "Companies in India": "Amazon; Microsoft; IBM; Red Hat; Accenture; TCS; Infosys; Wipro; Cognizant; Capgemini", "Indicative India Fresher Package": "₹5–10 LPA", "Global Companies / Markets": "Amazon (US); Microsoft (US); Google (US); Red Hat (US); IBM (US); Netflix (US); Atlassian (Australia/US)", "Indicative US Fresher Package": "$80k–115k/year", "Recruitment Note": "Pure DevOps fresher roles are fewer than general software roles; cloud + Linux + automation is the strongest combination.", "Free Courses": [["Docker Get Started", "https://docs.docker.com/get-started/"], ["Kubernetes Basics", "https://kubernetes.io/docs/tutorials/kubernetes-basics/"]]}, {"Domain": "9. IoT / Embedded Systems", "Typical Fresher Roles": "Embedded Software Engineer; Firmware Engineer; IoT Engineer; Edge Computing Engineer; Embedded Linux Engineer; Device Software Engineer", "Key Skills": "C/C++, Embedded C, Microcontrollers, Arduino, Sensors, MQTT, RTOS basics, Linux, Networking", "Companies in India": "Bosch; Tata Elxsi; KPIT; Siemens; Honeywell; Wipro; Infosys; HCLTech; L&T Technology Services; Qualcomm", "Indicative India Fresher Package": "₹4–8 LPA", "Global Companies / Markets": "Intel (US); Qualcomm (US); NVIDIA (US); Texas Instruments (US); NXP (Netherlands); Bosch (Germany); Siemens (Germany)", "Indicative US Fresher Package": "$70k–105k/year", "Recruitment Note": "Good fit for students who enjoy hardware-software integration; C/C++ and debugging skills are important.", "Free Courses": [["Arduino Learn", "https://docs.arduino.cc/learn/"], ["Raspberry Pi Documentation", "https://www.raspberrypi.com/documentation/"]]}, {"Domain": "10. Software Testing / QA", "Typical Fresher Roles": "QA Engineer; Test Engineer; Automation Test Engineer; SDET; Software Test Analyst; Performance Test Engineer; QA Automation Engineer", "Key Skills": "Testing Fundamentals, Test Cases, Selenium, API Testing, SQL, Java/Python, CI/CD basics", "Companies in India": "TCS; Infosys; Accenture; Cognizant; Capgemini; Wipro; HCLTech; IBM; Tech Mahindra; Oracle", "Indicative India Fresher Package": "₹3.5–7 LPA", "Global Companies / Markets": "Microsoft (US); Amazon (US); Google (US); Adobe (US); IBM (US); Salesforce (US); Atlassian (Australia/US)", "Indicative US Fresher Package": "$65k–95k/year", "Recruitment Note": "Automation/SDET pathways generally offer stronger growth than manual testing alone.", "Free Courses": [["Selenium Documentation", "https://www.selenium.dev/documentation/"], ["Postman Learning Center", "https://learning.postman.com/"]]}];
+const domain=document.getElementById("domain");
+const search=document.getElementById("search");
+const content=document.getElementById("content");
+const tableBody=document.getElementById("tableBody");
+
+function items(s){return String(s||"").split(";").map(x=>x.trim()).filter(Boolean)}
+function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+data.forEach(r=>{const o=document.createElement("option");o.value=r.Domain;o.textContent=r.Domain;domain.appendChild(o)});
+
+function filtered(){
+ const d=domain.value,q=search.value.trim().toLowerCase();
+ return data.filter(r=>(d==="ALL"||r.Domain===d)&&(!q||Object.values(r).join(" ").toLowerCase().includes(q)));
+}
+
+function render(){
+ const rows=filtered();
+ document.getElementById("domainCount").textContent=rows.length;
+ document.getElementById("roleCount").textContent=rows.reduce((n,r)=>n+items(r["Typical Fresher Roles"]).length,0);
+
+ content.innerHTML=rows.map(r=>{
+  const selected=domain.value!=="ALL"&&domain.value===r.Domain;
+  return `<article class="card ${selected?"selected":""}">
+   <h2>${safe(r.Domain)}</h2>
+   <h3>🎯 Job Roles</h3>
+   <div>${items(r["Typical Fresher Roles"]).map(x=>`<span class="role">${safe(x)}</span>`).join("")}</div>
+   <h3>🛠 Skills to Learn</h3>
+   <div>${items(r["Key Skills"].replace(/,/g,";")).map(x=>`<span class="skill">${safe(x)}</span>`).join("")}</div>
+   <h3>🏢 Companies Recruiting in India</h3>
+   <div>${items(r["Companies in India"]).map(x=>`<span class="company">${safe(x)}</span>`).join("")}</div>
+   <h3>💰 Indicative India Fresher Package</h3>
+   <div class="package">${safe(r["Indicative India Fresher Package"])}</div>
+   <h3>🌎 Global Companies / Markets</h3>
+   <div class="global">${safe(r["Global Companies / Markets"])}</div>
+   <h3>💵 US Fresher Benchmark</h3>
+   <div class="package">${safe(r["Indicative US Fresher Package"])}</div>
+   <h3>📚 Start Learning Free</h3>
+   ${r["Free Courses"].map(c=>`<div class="course"><span>${safe(c[0])}</span><a href="${c[1]}" target="_blank" rel="noopener">Open ↗</a></div>`).join("")}
+   <h3>💡 Recruitment Insight</h3>
+   <p class="note">${safe(r["Recruitment Note"])}</p>
+  </article>`
+ }).join("") || `<div class="card"><h2>No matching domains</h2><p class="note">Try another search term or reset the filters.</p></div>`;
+
+ tableBody.innerHTML=rows.map(r=>`<tr><td><b>${safe(r.Domain)}</b></td><td>${items(r["Typical Fresher Roles"]).join("<br>")}</td><td><b>${safe(r["Indicative India Fresher Package"])}</b></td><td><b>${safe(r["Indicative US Fresher Package"])}</b></td></tr>`).join("");
+}
+domain.addEventListener("change",render);
+search.addEventListener("input",render);
+document.getElementById("clear").addEventListener("click",()=>{domain.value="ALL";search.value="";render();});
+render();
+</script>
+</body>
+</html>
